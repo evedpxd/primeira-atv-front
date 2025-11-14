@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Atividade Front-End</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; }
+        .container { max-width: 600px; margin: 40px auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 8px #ccc; }
+        h2 { text-align: center; }
+        .login-form, .comment-form { margin-bottom: 32px; }
+        label { display: block; margin-bottom: 6px; }
+        input[type="text"], input[type="password"], textarea {
+            width: 100%; padding: 8px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 4px;
+        }
+        button { padding: 8px 16px; border: none; background: #9229c2; color: #fff; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #ad52c4; }
+        .comments { margin-top: 24px; }
+        .comment { border-bottom: 1px solid #eee; padding: 12px 0; }
+        .comment:last-child { border-bottom: none; }
+        .comment-user { font-weight: bold; }
+        .comment-text { margin: 6px 0 0 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Fórum</h2>
+        <form class="login-form" id="loginForm">
+            <label for="login">Login:</label>
+            <input type="text" id="login" required>
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" required>
+            <button type="submit">Entrar</button>
+        </form>
+
+        <div id="forumSection" style="display:none;">
+            <form class="comment-form" id="commentForm">
+                <label for="comentario">Comentário:</label>
+                <textarea id="comentario" rows="3" required></textarea>
+                <button type="submit">Enviar</button>
+            </form>
+            <div class="comments" id="commentsList">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const forumSection = document.getElementById('forumSection');
+        const commentForm = document.getElementById('commentForm');
+        const commentsList = document.getElementById('commentsList');
+        let currentUser = '';
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const login = document.getElementById('login').value.trim();
+            const senha = document.getElementById('senha').value;
+            if (login && senha) {
+                currentUser = login;
+                loginForm.style.display = 'none';
+                forumSection.style.display = 'block';
+            }
+        });
+
+        commentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const comentario = document.getElementById('comentario').value.trim();
+            if (comentario) {
+                const div = document.createElement('div');
+                div.className = 'comment';
+                div.innerHTML = `<span class="comment-user">${currentUser}</span>
+                                                 <div class="comment-text">${comentario}</div>`;
+                commentsList.appendChild(div);
+                commentForm.reset();
+            }
+        });
+    </script>
+</body>
+</html>
